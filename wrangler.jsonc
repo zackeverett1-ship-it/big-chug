@@ -1,0 +1,13 @@
+{
+  "name": "big-chug",
+  "main": "src/index.js",
+  "compatibility_date": "2025-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "big-chug",
+      "database_id": "a519c28e-418a-47b3-954f-693944ba1ac2"
+    }
+  ]
+}
