@@ -310,7 +310,7 @@ const CLOTH=[['#d7262e','#fff'],['#ffffff','#111'],['#1f5fc4','#fff'],['#f6d32d'
 const cloth=i=>{const c=CLOTH[i%CLOTH.length];return`background:${c[0]};color:${c[1]}`};
 const RACE=new Date(2026,11,4,19,0,0).getTime();
 // centaur portraits shipped as the page's own files, keyed by racer id; others get the faceless centaur with initials
-const PICS={r0:'faces/r0',r1:'faces/r1',r2:'faces/r2',r3:'faces/r3',r4:'faces/r4',r5:'faces/r5',r6:'faces/r6',r7:'faces/r7',r9:'faces/r9',r10:'faces/r10'};
+const PICS={r0:'faces/r0',r1:'faces/r1',r2:'faces/r2',r3:'faces/r3',r4:'faces/r4',r5:'faces/r5',r6:'faces/r6',r7:'faces/r7',r9:'faces/r9',rmx9bu6n6:'faces/r10'};
 const inits=n=>String(n).trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
 function horse(r,i,ov){const p=(PICS[r.id]||'faces/blank')+'-full.jpg';
  return `<button type="button" class="zoom" data-lb="${esc(r.id)}" aria-label="See ${esc(r.name)} full size"><img src="${esc(p)}" alt="" loading="lazy"></button>${PICS[r.id]?'':`<span class="ini" style="${cloth(i)}">${esc(inits(r.name))}</span>`}${ov||''}`}
