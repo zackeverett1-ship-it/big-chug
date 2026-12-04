@@ -208,6 +208,11 @@ label{font-family:Cinzel,Georgia,serif;letter-spacing:.04em;color:#c9a35a}
 .rules-band p{color:#2a1d10}
 footer{font-style:italic;color:#8a7a5f}
 .idband{padding-block:10px 0}
+.imdone{flex:1 1 100%;min-height:64px;font-size:24px;letter-spacing:.08em;background:linear-gradient(180deg,#ffe7a3,#f2c060 40%,#b8862f);color:#1a130b;border:2px solid #ffe7a3;border-radius:10px;box-shadow:0 0 0 3px #0e0c0a,0 0 24px #f2c06066;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{box-shadow:0 0 0 3px #0e0c0a,0 0 10px #f2c06033}to{box-shadow:0 0 0 3px #0e0c0a,0 0 28px #f2c060aa}}
+@media(prefers-reduced-motion:reduce){.imdone{animation:none}}
+.racenote{flex:1 1 100%;font-style:italic;color:#d9c9a6;font-size:15px;border-top:1px solid #5f4f35;padding-top:6px}
+.racenote b{font-style:normal;color:#f2c060;font-family:Cinzel,Georgia,serif}
 .idbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:linear-gradient(180deg,#221d18,#14110d);border:1px solid #8a7348;border-radius:10px;box-shadow:inset 0 0 0 3px #0e0c0a;padding:8px 8px 8px 14px}
 .idbar .me{flex:1 1 auto;line-height:1.25}
 .idbar .me small{display:block;color:#bba98a;font-style:italic;font-size:14px}
@@ -329,6 +334,9 @@ function cfDb(){
   subs.bets.forEach(f=>f({docs:j.bets.map(b=>({id:b.id,data:()=>b}))}))};
  const poll=()=>api('state').then(apply).catch(()=>{});
  return{apply,poll,
+  patch:d=>api('admin',{pw:PW,op:'patch',data:d}).then(apply),
+  mark:(rid,kind)=>api('admin',{pw:PW,op:'mark',rid,kind}).then(apply),
+  finish:rid=>api('finish',{rid,sk:SK}).then(apply),
   doc:path=>({set:d=>api('admin',{pw:PW,op:'race',data:d}).then(apply),
    delete:()=>{const id=path.split('/')[1];return(boss()?api('admin',{pw:PW,op:'del',id}):api('cancel',{id,sk:SK})).then(apply)},
    onSnapshot:f=>{subs.race.push(f)}}),
@@ -348,9 +356,16 @@ const isMe=b=>ME&&b.who.trim().toLowerCase()===ME.toLowerCase();
 function setMe(n){ME=n.trim().slice(0,30);if(!isBookieName(ME)){bossOK=false;bk=false;PW='';try{localStorage.removeItem('chugBoss');localStorage.removeItem('chugPw')}catch{}}try{localStorage.setItem('chugMe',ME);localStorage.setItem('chugName',ME)}catch{}$('#who').value=ME;$('#idov').hidden=true;render();
  if(pend){const q=pend;pend=null;openSheet(q.t,q.r)}else flash(`Welcome, ${ME}. Your bets go on your ticket.`)}
 function openId(){$('#idMsg').textContent='';$('#pwF').hidden=true;$('#meIn').value=ME&&!S.racers.some(r=>r.name.toLowerCase()===ME.toLowerCase())?ME:'';renderId();$('#idov').hidden=false}
+function raceNote(){
+ const r=myRacer();if(!r)return'';const st=S.status,f=S.fin[r.id],dq=S.dq[r.id];
+ if(st==='racing'&&f==null&&!dq)return`<button type="button" class="imdone" id="imDone">I'm done!</button>`;
+ if(dq)return`<span class="racenote">The bookie called a glitch on you. DQ.</span>`;
+ if(f!=null){const pos=ord().indexOf(r.id);return`<span class="racenote">You finished <b>${pos>=0?nth(pos):''}</b> in <b>${fmtT(f)}</b>.</span>`}
+ if(st==='open'||st==='closed')return`<span class="racenote">You're racing! When your liter is gone, tap the big <b>I'm done!</b> button that appears right here.</span>`;
+ return''}
 function renderId(){
  const mine=B.filter(isMe),st=mine.reduce((a,b)=>a+b.amt,0);
- $('#idbar').innerHTML=ME?`<span class="me"><small>Betting as</small><b>${esc(ME)}</b> <span>· ${mine.length} ticket${mine.length===1?'':'s'}, ${money(st)} staked</span></span><button type="button" class="sm ghost" id="chMe">Not you?</button>`
+ $('#idbar').innerHTML=ME?`<span class="me"><small>Betting as</small><b>${esc(ME)}</b> <span>· ${mine.length} ticket${mine.length===1?'':'s'}, ${money(st)} staked</span></span><button type="button" class="sm ghost" id="chMe">Not you?</button>${raceNote()}`
   :`<span class="me"><small>Betting is tied to your name</small><b>Who are you?</b></span><button type="button" class="sm gold" id="chMe">Pick your name</button>`;
  $('#idList').innerHTML=S.racers.filter(r=>!r.scr).map(r=>{const i=rIdx(r.id);return`<button type="button" data-me="${esc(r.name)}" aria-pressed="${ME.toLowerCase()===r.name.toLowerCase()}"><i style="${cloth(i)}">${i+1}</i>${esc(r.name)}</button>`}).join('');
  if(!ME&&!idAsked&&S.racers.length&&$('#idov').hidden&&!sh){idAsked=true;openId()}
@@ -458,7 +473,16 @@ function renderSheet(){
 function openSheet(t,r){sh={t,r,picks:[]};$('#shMsg').textContent='';if(ME)$('#who').value=ME;$('#whoF').hidden=!!ME;$('#tk').hidden=!ME;$('#tk').innerHTML=ME?`<span>Ticket for <b>${esc(ME)}</b></span><button type="button" class="ghost" id="tkCh">Not you?</button>`:'';renderSheet();setTimeout(()=>(($('#who').value?$('#amt'):$('#who')).focus()),30)}
 function closeSheet(){sh=null;renderSheet()}
 
-function save(patch){S={...S,...patch};render();if(demo||!db)return;const body=JSON.parse(JSON.stringify(S));chain=chain.then(()=>db.doc('race/state').set(body)).catch(e=>{flash('Could not save: '+(e?.message||'error'));db.poll()})}
+function save(patch){S={...S,...patch};render();if(demo||!db)return;const body=JSON.parse(JSON.stringify(patch));chain=chain.then(()=>db.patch(body)).catch(e=>{flash('Could not save: '+(e?.message||'error'));db.poll()})}
+// finish / glitch / undo for one racer: applied on the server one at a time, so taps from different phones never clash
+function mark(rid,kind){
+ const f={...S.fin},d={...S.dq};
+ if(kind==='fin'){if(f[rid]!=null||d[rid])return;f[rid]=nowS()-S.startedAt}
+ if(kind==='dq')d[rid]=true;
+ if(kind==='undo'){delete f[rid];delete d[rid]}
+ S={...S,fin:f,dq:d};render();if(demo||!db)return;
+ chain=chain.then(()=>db.mark(rid,kind)).catch(e=>{flash('Could not save: '+(e?.message||'error'));db.poll()})}
+const myRacer=()=>ME?S.racers.find(r=>!r.scr&&r.name.trim().toLowerCase()===ME.toLowerCase()):null;
 let ft;function flash(t){$('#msg').textContent=t;clearTimeout(ft);ft=setTimeout(()=>{$('#msg').textContent=''},4000)}
 
 function tick(){
@@ -495,12 +519,15 @@ document.addEventListener('click',e=>{
  if(t.dataset.a){$('#amt').value=t.dataset.a;renderSheet();return}
  if(t.dataset.pk&&sh){const id=t.dataset.pk,i=sh.picks.indexOf(id);if(i>=0)sh.picks.splice(i,1);else if(sh.picks.length<T[sh.t].k)sh.picks.push(id);renderSheet();return}
  if(t.dataset.slot&&sh){sh.picks.splice(+t.dataset.slot,1);renderSheet();return}
+ if(t.id==='imDone'){const r=myRacer();if(!r||S.status!=='racing'||S.fin[r.id]!=null||S.dq[r.id])return;
+  const ms=nowS()-S.startedAt;S={...S,fin:{...S.fin,[r.id]:ms}};render();flash(`Done in ${fmtT(ms)}! Recorded.`);
+  if(!demo&&db)db.finish(r.id).catch(e=>{flash(e?.message||'That didn\u2019t save. Tap again or tell the bookie.');db.poll()});return}
  if(t.dataset.del){const id=t.dataset.del;if(demo||!db){B=B.filter(b=>b.id!==id);render()}else db.doc('bets/'+id).delete().catch(e=>flash(e?.message||'Could not cancel that bet.'));return}
  if(!boss())return;
  const now=nowS();
- if(t.dataset.done){save({fin:{...S.fin,[t.dataset.done]:now-S.startedAt}});return}
- if(t.dataset.dq){save({dq:{...S.dq,[t.dataset.dq]:true}});return}
- if(t.dataset.undo){const f={...S.fin},d={...S.dq};delete f[t.dataset.undo];delete d[t.dataset.undo];save({fin:f,dq:d});return}
+ if(t.dataset.done){mark(t.dataset.done,'fin');return}
+ if(t.dataset.dq){mark(t.dataset.dq,'dq');return}
+ if(t.dataset.undo){mark(t.dataset.undo,'undo');return}
  if(t.dataset.scr){save({racers:S.racers.map(r=>r.id===t.dataset.scr?{...r,scr:!r.scr}:r)});return}
  if(t.dataset.rm){save({racers:S.racers.filter(r=>r.id!==t.dataset.rm)});return}
  const a=t.dataset.act;if(!a)return;
