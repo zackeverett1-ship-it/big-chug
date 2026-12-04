@@ -207,6 +207,36 @@ label{font-family:Cinzel,Georgia,serif;letter-spacing:.04em;color:#c9a35a}
 .rules-band h3{color:#6e3a14;border-bottom:1px solid #b08d55;padding-bottom:4px}
 .rules-band p{color:#2a1d10}
 footer{font-style:italic;color:#8a7a5f}
+[hidden]{display:none!important}
+.race{display:grid;gap:14px}
+.rv{text-align:center;background:linear-gradient(180deg,#221d18,#14110d);border:1px solid #8a7348;border-radius:12px;box-shadow:inset 0 0 0 3px #0e0c0a,0 8px 24px #0008;padding:18px 14px 20px}
+.rv small{display:block;font-family:Cinzel,Georgia,serif;letter-spacing:.12em;color:#c9a35a;font-size:15px}
+.rv .big{display:block;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(64px,20vw,120px);line-height:1.05;color:#f2c060;font-variant-numeric:tabular-nums;text-shadow:0 3px 0 #0008}
+.rv .who{display:block;font-style:italic;color:#d9c9a6;margin-top:2px}
+.rv .imdone{margin-top:14px;width:100%;min-height:120px;font-size:clamp(34px,10vw,48px)}
+.rv .yours{margin-top:12px;font-size:20px;color:#f1e7d0}
+.rv .yours b{font-family:Cinzel,Georgia,serif;color:#f2c060}
+.lbd{background:linear-gradient(180deg,#221d18,#14110d);border:1px solid #8a7348;border-radius:12px;box-shadow:inset 0 0 0 3px #0e0c0a;padding:14px}
+.lbd h3{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-align:center;color:#f1e7d0;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid #5f4f35}
+.lbd ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lbd li{display:grid;grid-template-columns:44px 30px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border:1px solid #3a3022;border-radius:8px;background:#120f0c}
+.lbd li.me{border-color:#f2c060;background:#2d2417}
+.lbd .pl{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:20px;color:#f2c060;text-align:center}
+.lbd li:nth-child(1) .pl{color:#ffe08a}.lbd li:nth-child(2) .pl{color:#d9dde3}.lbd li:nth-child(3) .pl{color:#e0a370}
+.lbd .num{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:900;font-size:14px;border:2px solid #0b0907}
+.lbd .nm2{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:17px;color:#f6ecd6;overflow-wrap:break-word;line-height:1.2}
+.lbd .undo{min-height:36px;min-width:36px;padding:0;font-size:18px;line-height:1}
+.lbd li{grid-template-columns:34px 28px minmax(0,1fr) auto auto;gap:8px}
+.lbd .tm{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:18px;color:#f1e7d0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lbd li.out .pl,.lbd li.out .tm{color:#ff7b70}
+.lbd .empty2{text-align:center;font-style:italic;color:#bba98a;padding:10px 0}
+.still{margin-top:12px;padding-top:10px;border-top:1px solid #5f4f35}
+.still>small{display:block;font-family:Cinzel,Georgia,serif;letter-spacing:.06em;color:#c9a35a;margin-bottom:6px}
+.still ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.still li{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px dashed #5f4f35;border-radius:999px;color:#f1e7d0}
+.still li.me{border-color:#f2c060}
+.still button{min-height:32px;padding:2px 10px;font-size:12px}
+.rv .see{margin-top:14px}
 .idband{padding-block:10px 0}
 .imdone{flex:1 1 100%;min-height:64px;font-size:24px;letter-spacing:.08em;background:linear-gradient(180deg,#ffe7a3,#f2c060 40%,#b8862f);color:#1a130b;border:2px solid #ffe7a3;border-radius:10px;box-shadow:0 0 0 3px #0e0c0a,0 0 24px #f2c06066;animation:pulse 1.2s ease-in-out infinite alternate}
 @keyframes pulse{from{box-shadow:0 0 0 3px #0e0c0a,0 0 10px #f2c06033}to{box-shadow:0 0 0 3px #0e0c0a,0 0 28px #f2c060aa}}
@@ -242,9 +272,13 @@ tr.mine td:first-child{box-shadow:inset 3px 0 0 #f2c060}
 <div class="band idband"><div class="wrap"><div class="idbar" id="idbar"></div></div></div>
 
 <main id="vGate" class="band"><div class="wrap">
-<div class="th"><h2>Starting gate</h2><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="poolsum"></span><button type="button" class="sm ghost" id="bkBtn" hidden>Bookie</button></div></div>
+<div class="th"><h2 id="gateH">Starting gate</h2><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="poolsum"></span><button type="button" class="sm ghost" id="bkBtn" hidden>Bookie</button></div></div>
+<section class="race" id="race" hidden aria-live="polite">
+<div class="rv"><small id="rvLab">Race clock</small><b class="big" id="rvClk">0:00.0</b><span class="who" id="rvWho"></span><div id="rvAct"></div></div>
+<div class="lbd"><h3 id="lbH">Leaderboard</h3><ol id="lbd"></ol><div class="still" id="still"></div></div>
+</section>
 <div class="gate" id="gate"><div class="empty">Loading the field…</div></div>
-<div class="eqp"><h3>Exotic wagers</h3><div class="eq" id="exo"></div></div>
+<div class="eqp" id="exoP"><h3>Exotic wagers</h3><div class="eq" id="exo"></div></div>
 <p class="note" id="mode"></p>
 <div class="admin" id="admin" hidden></div>
 </div></main>
@@ -358,10 +392,7 @@ function setMe(n){ME=n.trim().slice(0,30);if(!isBookieName(ME)){bossOK=false;bk=
 function openId(){$('#idMsg').textContent='';$('#pwF').hidden=true;$('#meIn').value=ME&&!S.racers.some(r=>r.name.toLowerCase()===ME.toLowerCase())?ME:'';renderId();$('#idov').hidden=false}
 function raceNote(){
  const r=myRacer();if(!r)return'';const st=S.status,f=S.fin[r.id],dq=S.dq[r.id];
- if(st==='racing'&&f==null&&!dq)return`<button type="button" class="imdone" id="imDone">I'm done!</button>`;
- if(dq)return`<span class="racenote">The bookie called a glitch on you. DQ.</span>`;
- if(f!=null){const pos=ord().indexOf(r.id);return`<span class="racenote">You finished <b>${pos>=0?nth(pos):''}</b> in <b>${fmtT(f)}</b>.</span>`}
- if(st==='open'||st==='closed')return`<span class="racenote">You're racing! When your liter is gone, tap the big <b>I'm done!</b> button that appears right here.</span>`;
+ if(st==='open'||st==='closed')return`<span class="racenote">You're racing! When the race starts this screen turns into a timer with a big <b>I'm done!</b> button. Tap it the moment your liter is gone.</span>`;
  return''}
 function renderId(){
  const mine=B.filter(isMe),st=mine.reduce((a,b)=>a+b.amt,0);
@@ -372,6 +403,37 @@ function renderId(){
 }
 
 const money=v=>'$'+(Math.round(v*100)/100).toFixed(v%1?2:0);
+const clk=ms=>{ms=Math.max(0,ms);const t=Math.floor(ms/100),m=Math.floor(t/600),s=Math.floor(t/10)%60;return m+':'+String(s).padStart(2,'0')+'.'+(t%10)};
+function renderRace(){
+ const st=S.status,on=st==='racing'||st==='done';
+ $('#race').hidden=!on;$('#gate').hidden=on;$('#exoP').hidden=on;$('#poolsum').hidden=on;
+ $('#gateH').textContent=st==='racing'?'Race on':st==='done'?'Official results':'Starting gate';
+ if(!on)return;
+ const o=ord(),me=myRacer(),ctl=boss()&&bk&&st==='racing';
+ const row=(id,i,out)=>{const k=rIdx(id),r=S.racers[k],f=S.fin[id];
+  return`<li class="${me&&me.id===id?'me':''}${out?' out':''}"><span class="pl">${out?'DQ':i+1}</span><span class="num" style="${cloth(k)}">${k+1}</span><span class="nm2">${esc(r.name)}</span><span class="tm">${out?'Glitch':clk(f)}</span>${ctl?`<button type="button" class="sm ghost undo" data-undo="${esc(id)}" aria-label="Undo ${esc(r.name)}" title="Undo">&#8634;</button>`:'<span></span>'}</li>`};
+ const dqs=runners().filter(r=>S.dq[r.id]).map(r=>r.id);
+ $('#lbd').innerHTML=o.map((id,i)=>row(id,i,false)).join('')+dqs.map(id=>row(id,0,true)).join('')||'<li class="empty2" style="display:block;border:0;background:none">Nobody\u2019s done yet. First liter down takes the top spot.</li>';
+ const left=runners().filter(r=>S.fin[r.id]==null&&!S.dq[r.id]);
+ $('#still').hidden=!left.length||st==='done';
+ $('#still').innerHTML=`<small>Still chugging (${left.length})</small><ul>${left.map(r=>`<li class="${me&&me.id===r.id?'me':''}">${esc(r.name)}${ctl?`<button type="button" class="sm gold" data-done="${esc(r.id)}">Done</button><button type="button" class="sm red" data-dq="${esc(r.id)}">Glitch</button>`:''}</li>`).join('')}</ul>`;
+ $('#lbH').textContent=st==='done'?'Final standings':'Leaderboard';
+ let act='',who='';
+ if(me){const f=S.fin[me.id],dq=S.dq[me.id],pos=o.indexOf(me.id);
+  if(dq)act=`<p class="yours">The bookie called a glitch. <b>DQ</b>.</p>`;
+  else if(f!=null)act=`<p class="yours">You finished <b>${nth(pos)}</b>.</p>`;
+  else if(st==='racing')act=`<button type="button" class="imdone" id="imDone">I'm done!</button>`;
+  who=esc(me.name)}
+ if(st==='done')act+=`<button type="button" class="gold see" id="seePay">See payouts</button>`;
+ $('#rvAct').innerHTML=act;$('#rvWho').innerHTML=who;
+ raceClock()}
+function raceClock(){
+ if($('#race').hidden)return;const st=S.status,me=myRacer(),f=me?S.fin[me.id]:null,w=ord()[0];
+ let lab,t;
+ if(me&&f!=null){lab='Your time';t=f}
+ else if(st==='racing'){lab=me&&S.dq[me.id]?'Race clock':'Race clock';t=nowS()-S.startedAt}
+ else{lab=w?`Winning time · ${rName(w)}`:'No finishers';t=w?S.fin[w]:0}
+ $('#rvLab').textContent=lab;$('#rvClk').textContent=clk(t)}
 const fmtT=ms=>{const s=ms/1000;return s<60?s.toFixed(1)+'s':Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')};
 const runners=()=>S.racers.filter(r=>!r.scr);
 const ord=()=>S.racers.filter(r=>S.fin[r.id]!=null&&!S.dq[r.id]&&!r.scr).sort((a,b)=>S.fin[a.id]-S.fin[b.id]).map(r=>r.id);
@@ -401,6 +463,7 @@ function render(){
  const p=pools(),o=ord(),st=S.status,open=st==='open',ok=open&&canBet;
  const all=Object.values(p).reduce((s,q)=>s+q.tot,0);
  $('#poolsum').textContent=S.racers.length?`${runners().length} chuggers · ${money(all)} in the pools`:'';
+ renderRace();
  $('#gate').innerHTML=S.racers.length?S.racers.map((r,i)=>{
   const f=S.fin[r.id],dq=S.dq[r.id],pos=o.indexOf(r.id);
   const cls=r.scr?'scr':dq?'dq':f!=null?'fin'+(pos===0?' win1':''):st==='racing'?'go':'';
@@ -447,7 +510,7 @@ function renderAdmin(){
  if(st==='racing')main=`<button type="button" class="gold" data-act="official">Call it official</button><button type="button" class="ghost" data-act="restart">${c('restart')?'Tap again to restart':'Restart clock'}</button>`;
  if(st==='done')main=`<button type="button" class="ghost" data-act="unofficial">Back to racing</button>`;
  const edit=st==='open'||st==='closed';
- a.innerHTML=`<h2>Bookie controls</h2><p class="note" style="margin-top:0">Only you see this, and only while Bookie is on. During the race, tap Done in each stall as the steins hit the table.</p>
+ a.innerHTML=`<h2>Bookie controls</h2><p class="note" style="margin-top:0">Only you see this, and only while Bookie is on. During the race, racers tap I’m done on their own phones. Use Done, Glitch and ↺ (undo) on the leaderboard to fix anything.</p>
  <div class="row">${main}<button type="button" class="red" data-act="reset">${c('reset')?'Tap again: clear all bets and times':'New heat'}</button></div>
  ${edit?`<div class="row"><input id="newr" maxlength="30" placeholder="Add a chugger" aria-label="New chugger name"><button type="button" data-act="add">Add</button></div>
  <div class="rl">${S.racers.map(r=>`<span>${esc(r.name)}${r.scr?' (scr)':''}<button type="button" class="x" data-scr="${esc(r.id)}" aria-label="Scratch or reinstate">${r.scr?'↺':'⊘'}</button><button type="button" class="x" data-rm="${esc(r.id)}" aria-label="Remove">×</button></span>`).join('')}</div>
@@ -494,7 +557,7 @@ function tick(){
   else{big='Beers up';lab='waiting on the bookie\'s whistle'}}
  $('#phase').textContent=ph;$('#clk').textContent=big;$('#phase2').textContent=ph;$('#clk2').textContent=big;$('#clkl').textContent=lab;
 }
-setInterval(()=>{if(S.status!=='done')tick()},100);
+setInterval(()=>{if(S.status!=='done'){tick();raceClock()}},100);
 
 function route(){const b=location.hash==='#board';$('#vGate').hidden=b;$('#vBoard').hidden=!b;document.querySelectorAll('[data-tab]').forEach(a=>a.setAttribute('aria-current',(a.dataset.tab==='board')===b?'page':'false'));if(window.__routed)scrollTo(0,0);window.__routed=1}
 window.addEventListener('hashchange',route);route();
@@ -519,8 +582,9 @@ document.addEventListener('click',e=>{
  if(t.dataset.a){$('#amt').value=t.dataset.a;renderSheet();return}
  if(t.dataset.pk&&sh){const id=t.dataset.pk,i=sh.picks.indexOf(id);if(i>=0)sh.picks.splice(i,1);else if(sh.picks.length<T[sh.t].k)sh.picks.push(id);renderSheet();return}
  if(t.dataset.slot&&sh){sh.picks.splice(+t.dataset.slot,1);renderSheet();return}
+ if(t.id==='seePay'){location.hash='#board';return}
  if(t.id==='imDone'){const r=myRacer();if(!r||S.status!=='racing'||S.fin[r.id]!=null||S.dq[r.id])return;
-  const ms=nowS()-S.startedAt;S={...S,fin:{...S.fin,[r.id]:ms}};render();flash(`Done in ${fmtT(ms)}! Recorded.`);
+  const ms=nowS()-S.startedAt;S={...S,fin:{...S.fin,[r.id]:ms}};render();flash(`Done in ${clk(ms)}! Recorded.`);
   if(!demo&&db)db.finish(r.id).catch(e=>{flash(e?.message||'That didn\u2019t save. Tap again or tell the bookie.');db.poll()});return}
  if(t.dataset.del){const id=t.dataset.del;if(demo||!db){B=B.filter(b=>b.id!==id);render()}else db.doc('bets/'+id).delete().catch(e=>flash(e?.message||'Could not cancel that bet.'));return}
  if(!boss())return;
